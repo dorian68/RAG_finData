@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quant-finance-rag"
+version = "0.1.0"
+description = "RAG pipeline for quant finance documents with Supabase pgvector"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "python-dotenv>=1.0.0",
+  "pypdf>=4.0.0",
+  "supabase>=2.3.0",
+  "openai>=1.0.0",
+  "tqdm>=4.66.0",
+]
+
+[project.optional-dependencies]
+local = ["sentence-transformers>=2.2.2"]
+
+[project.scripts]
+rag-ingest = "rag_finance.ingest:main"
+rag-query = "rag_finance.query:main"
+rag-answer = "rag_finance.rag:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
